@@ -1,0 +1,37 @@
+name: Build BitChord macOS DMG
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-dmg:
+    runs-on: macos-14
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Enable macOS DMG target
+        run: |
+          python3 -c '
+          p = "desktopApp/build.gradle.kts"
+          s = open(p).read()
+          if "TargetFormat.Dmg" not in s and "TargetFormat.Msi" in s:
+              open(p, "w").write(s.replace("TargetFormat.Msi", "TargetFormat.Dmg, TargetFormat.Msi", 1))
+          '
+
+      - name: Build DMG package
+        run: |
+          chmod +x gradlew
+          ./gradlew :desktopApp:packageDmg --no-daemon
+
+      - name: Upload DMG Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BitChord-1.10.1-Final-macOS-arm64
+          path: desktopApp/build/compose/binaries/main/dmg/*.dmg
