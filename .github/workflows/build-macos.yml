@@ -1,3 +1,5 @@
+Last login: Wed Dec  2 07:57:30 on console
+ahmadalashar@MacBook-Pro-Zhardd ~ % cat << 'EOF' > ~/Desktop/build-macos.yml
 name: Build BitChord macOS DMG
 
 on:
@@ -27,3 +29,39 @@ jobs:
         with:
           name: BitChord-1.10.1-Final-macOS-arm64
           path: desktopApp/build/compose/binaries/main/dmg/*.dmg
+EOF
+ahmadalashar@MacBook-Pro-Zhardd ~ % 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
