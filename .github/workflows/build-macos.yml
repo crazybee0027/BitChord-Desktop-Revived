@@ -17,18 +17,10 @@ jobs:
           distribution: 'temurin'
 
       - name: Enable macOS DMG target
-        run: |
-          python3 -c '
-          p = "desktopApp/build.gradle.kts"
-          s = open(p).read()
-          if "TargetFormat.Dmg" not in s and "TargetFormat.Msi" in s:
-              open(p, "w").write(s.replace("TargetFormat.Msi", "TargetFormat.Dmg, TargetFormat.Msi", 1))
-          '
+        run: python3 -c 'p="desktopApp/build.gradle.kts"; s=open(p).read(); open(p,"w").write(s.replace("TargetFormat.Msi","TargetFormat.Dmg, TargetFormat.Msi",1)) if "TargetFormat.Dmg" not in s else None'
 
       - name: Build DMG package
-        run: |
-          chmod +x gradlew
-          ./gradlew :desktopApp:packageDmg --no-daemon
+        run: chmod +x gradlew && ./gradlew :desktopApp:packageDmg --no-daemon
 
       - name: Upload DMG Artifact
         uses: actions/upload-artifact@v4
